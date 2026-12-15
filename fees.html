@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fees & Pricing | GVAS</title>
 <meta name="description" content="Transparent visa consultation and application assistance fees from Global Visa Application Support.">
+
 <style>
 * {
   box-sizing: border-box;
@@ -22,32 +23,46 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   border-bottom: 1px solid #e5eaf0;
 }
-
 .brand img {
   display: block;
   width: 250px;
+  max-width: 100%;
   height: auto;
   max-height: 76px;
   object-fit: contain;
 }
-
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
 header nav a {
   color: #173b65;
   text-decoration: none;
   font-weight: 600;
 }
-.logo {
-  font-size: 23px;
-  font-weight: 700;
-  color: #173b65;
-  text-decoration: none;
+.language-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
-nav a {
+.language-switch button {
+  border: 1px solid #cbd8e5;
+  background: #fff;
   color: #173b65;
-  text-decoration: none;
-  font-weight: 600;
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-weight: 750;
+  font-size: 12px;
+  cursor: pointer;
+}
+.language-switch button.active {
+  background: #173b65;
+  border-color: #173b65;
+  color: #fff;
 }
 .hero {
   text-align: center;
@@ -60,6 +75,7 @@ nav a {
 .hero p {
   color: #64748b;
   font-size: 16px;
+  line-height: 1.6;
 }
 .container {
   max-width: 850px;
@@ -115,24 +131,119 @@ nav a {
   text-decoration: none;
   font-weight: 600;
 }
+
+/* GVAS homepage footer styling */
 footer {
-  background: #142b46;
-  color: #fff;
-  padding: 25px;
-  text-align: center;
-  font-size: 13px;
+  background: #041329;
+  color: #c5d3e3;
+  padding: 38px 0 22px;
 }
+.footer-container {
+  width: min(100% - 36px, 1200px);
+  margin: 0 auto;
+}
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  padding-bottom: 25px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.footer-brand img {
+  width: 170px;
+  max-width: 100%;
+  background: white;
+  border-radius: 8px;
+  padding: 4px;
+}
+.footer-brand small {
+  display: block;
+  color: #9fb0c5;
+  font-size: 11px;
+  margin-top: 4px;
+}
+.footer-links {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.footer-links a {
+  color: #c5d3e3;
+  text-decoration: none;
+}
+.footer-links a:hover {
+  text-decoration: underline;
+  color: #fff;
+}
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 18px;
+  font-size: 11px;
+  color: #91a3b9;
+}
+.bilingual[hidden] {
+  display: none !important;
+}
+
 @media(max-width:600px) {
-  .hero h1 { font-size: 29px; }
+  header {
+    padding: 12px 5%;
+  }
+  .brand img {
+    width: 175px;
+  }
+  .header-right {
+    gap: 10px;
+  }
+  .language-switch {
+    gap: 3px;
+  }
+  .language-switch button {
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+  header nav a {
+    font-size: 13px;
+  }
+  .hero {
+    padding-top: 48px;
+  }
+  .hero h1 {
+    font-size: 29px;
+  }
   .price-card {
     align-items: flex-start;
     flex-direction: column;
     gap: 12px;
   }
-  .price { font-size: 23px; }
+  .price {
+    font-size: 23px;
+  }
+  .footer-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .footer-links {
+    gap: 14px 20px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -141,76 +252,239 @@ footer {
          src="gvas-logo-cropped.jpg"/>
   </a>
 
-  <nav>
-    <a href="index.html">Home</a>
-  </nav>
+  <div class="header-right">
+    <nav>
+      <a href="index.html">
+        <span class="bilingual" data-lang-content="en">Home</span>
+        <span class="bilingual" data-lang-content="hi" hidden>होम</span>
+      </a>
+    </nav>
+
+    <div class="language-switch">
+      <button type="button" id="enBtn" class="active" onclick="setLanguage('en')">EN</button>
+      <button type="button" id="hiBtn" onclick="setLanguage('hi')">हिन्दी</button>
+    </div>
+  </div>
 </header>
 
 <section class="hero">
-  <h1>Our Fees & Pricing</h1>
-  <p>Transparent pricing. Professional assistance. No surprises.</p>
+  <h1>
+    <span class="bilingual" data-lang-content="en">Our Fees & Pricing</span>
+    <span class="bilingual" data-lang-content="hi" hidden>हमारी सेवाएं और शुल्क</span>
+  </h1>
+  <p>
+    <span class="bilingual" data-lang-content="en">Transparent pricing. Professional assistance. No surprises.</span>
+    <span class="bilingual" data-lang-content="hi" hidden>पारदर्शी शुल्क। पेशेवर सहायता। कोई छिपा हुआ खर्च नहीं।</span>
+  </p>
 </section>
 
 <main class="container">
 
   <div class="price-card">
     <div>
-      <h2>Visa Consultation</h2>
-      <p>Professional visa consultation and guidance.</p>
+      <h2>
+        <span class="bilingual" data-lang-content="en">Visa Consultation</span>
+        <span class="bilingual" data-lang-content="hi" hidden>वीज़ा परामर्श</span>
+      </h2>
+      <p>
+        <span class="bilingual" data-lang-content="en">Professional visa consultation and guidance.</span>
+        <span class="bilingual" data-lang-content="hi" hidden>वीज़ा से संबंधित पेशेवर परामर्श और मार्गदर्शन।</span>
+      </p>
     </div>
     <div class="price">INR 1,199</div>
   </div>
 
   <div class="price-card">
     <div>
-      <h2>Visa Application Form Filling</h2>
-      <p>Assistance with completing your visa application form.</p>
+      <h2>
+        <span class="bilingual" data-lang-content="en">Visa Application Form Filling</span>
+        <span class="bilingual" data-lang-content="hi" hidden>वीज़ा आवेदन फॉर्म भरने में सहायता</span>
+      </h2>
+      <p>
+        <span class="bilingual" data-lang-content="en">Assistance with completing your visa application form.</span>
+        <span class="bilingual" data-lang-content="hi" hidden>आपका वीज़ा आवेदन फॉर्म भरने में सहायता।</span>
+      </p>
     </div>
     <div class="price">INR 1,499</div>
   </div>
 
   <div class="price-card">
     <div>
-      <h2>Document Review</h2>
-      <p>Review of supporting documents for your visa application.</p>
+      <h2>
+        <span class="bilingual" data-lang-content="en">Document Review</span>
+        <span class="bilingual" data-lang-content="hi" hidden>दस्तावेज़ों की समीक्षा</span>
+      </h2>
+      <p>
+        <span class="bilingual" data-lang-content="en">Review of supporting documents for your visa application.</span>
+        <span class="bilingual" data-lang-content="hi" hidden>आपके वीज़ा आवेदन के सहायक दस्तावेज़ों की समीक्षा।</span>
+      </p>
     </div>
     <div class="price">INR 1,499</div>
   </div>
 
   <div class="price-card">
     <div>
-      <h2>Complete Visa Assistance</h2>
-      <p>Comprehensive application and documentation assistance.</p>
+      <h2>
+        <span class="bilingual" data-lang-content="en">Complete Visa Assistance</span>
+        <span class="bilingual" data-lang-content="hi" hidden>वीज़ा आवेदन में संपूर्ण सहायता</span>
+      </h2>
+      <p>
+        <span class="bilingual" data-lang-content="en">Comprehensive application and documentation assistance.</span>
+        <span class="bilingual" data-lang-content="hi" hidden>वीज़ा आवेदन और दस्तावेज़ तैयार करने में संपूर्ण सहायता।</span>
+      </p>
     </div>
     <div class="price">INR 2,499</div>
   </div>
 
   <div class="price-card">
     <div>
-      <h2>Permanent Residency</h2>
-      <p>Consultation and guidance for Permanent Residency applications.</p>
+      <h2>
+        <span class="bilingual" data-lang-content="en">Permanent Residency</span>
+        <span class="bilingual" data-lang-content="hi" hidden>स्थायी निवास (Permanent Residency)</span>
+      </h2>
+      <p>
+        <span class="bilingual" data-lang-content="en">Consultation and guidance for Permanent Residency applications.</span>
+        <span class="bilingual" data-lang-content="hi" hidden>स्थायी निवास के आवेदन के लिए परामर्श और मार्गदर्शन।</span>
+      </p>
     </div>
     <div class="price">INR 9,999</div>
   </div>
 
   <div class="note">
-    <strong>Important Note</strong><br><br>
-    All the above service fees exclude visa application fees,
-    applicable taxes, government charges and any other
-    third-party charges.<br><br>
-    Visa approval is solely at the discretion of the
-    respective immigration authorities.
+    <strong>
+      <span class="bilingual" data-lang-content="en">Important Note</span>
+      <span class="bilingual" data-lang-content="hi" hidden>महत्वपूर्ण सूचना</span>
+    </strong>
+    <br><br>
+
+    <span class="bilingual" data-lang-content="en">
+      All the above service fees exclude visa application fees,
+      applicable taxes, government charges and any other
+      third-party charges.
+      <br><br>
+      Visa approval is solely at the discretion of the
+      respective immigration authorities.
+    </span>
+
+    <span class="bilingual" data-lang-content="hi" hidden>
+      ऊपर दी गई सभी सेवा शुल्क में वीज़ा आवेदन शुल्क,
+      लागू कर, सरकारी शुल्क और अन्य किसी भी तृतीय-पक्ष
+      शुल्क शामिल नहीं हैं।
+      <br><br>
+      वीज़ा स्वीकृति का निर्णय पूरी तरह संबंधित
+      इमिग्रेशन अधिकारियों के विवेक पर निर्भर करता है।
+    </span>
   </div>
 
   <div class="cta">
-    <a href="index.html#contact">Enquire Now</a>
+    <a href="index.html#contact">
+      <span class="bilingual" data-lang-content="en">Enquire Now</span>
+      <span class="bilingual" data-lang-content="hi" hidden>अभी पूछताछ करें</span>
+    </a>
   </div>
 
 </main>
 
 <footer>
-  © GVAS – Global Visa Application Support. All Rights Reserved.
+  <div class="footer-container">
+
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <img alt="GVAS logo" src="gvas-logo-cropped.jpg"/>
+        <div>
+          <strong style="color:white;letter-spacing:.08em">GVAS</strong>
+          <small>Global Visa Application Support</small>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html#home">
+          <span class="bilingual" data-lang-content="en">Home</span>
+          <span class="bilingual" data-lang-content="hi" hidden>होम</span>
+        </a>
+        <a href="index.html#services">
+          <span class="bilingual" data-lang-content="en">Visa Services</span>
+          <span class="bilingual" data-lang-content="hi" hidden>वीज़ा सेवाएँ</span>
+        </a>
+        <a href="index.html#destinations">
+          <span class="bilingual" data-lang-content="en">Destinations</span>
+          <span class="bilingual" data-lang-content="hi" hidden>गंतव्य</span>
+        </a>
+        <a href="index.html#documents">
+          <span class="bilingual" data-lang-content="en">Documents</span>
+          <span class="bilingual" data-lang-content="hi" hidden>दस्तावेज़</span>
+        </a>
+        <a href="index.html#faqs">
+          <span class="bilingual" data-lang-content="en">FAQs</span>
+          <span class="bilingual" data-lang-content="hi" hidden>अक्सर पूछे जाने वाले प्रश्न</span>
+        </a>
+        <a href="index.html#contact">
+          <span class="bilingual" data-lang-content="en">Contact</span>
+          <span class="bilingual" data-lang-content="hi" hidden>संपर्क करें</span>
+        </a>
+        <a href="mailto:info@gvas-s.com">
+          <span class="bilingual" data-lang-content="en">Email us</span>
+          <span class="bilingual" data-lang-content="hi" hidden>हमें ईमेल करें</span>
+        </a>
+        <a href="terms.html">
+          <span class="bilingual" data-lang-content="en">Terms of Use</span>
+          <span class="bilingual" data-lang-content="hi" hidden>उपयोग की शर्तें</span>
+        </a>
+        <a href="privacy.html">
+          <span class="bilingual" data-lang-content="en">Privacy Policy</span>
+          <span class="bilingual" data-lang-content="hi" hidden>गोपनीयता नीति</span>
+        </a>
+        <a href="refunds.html">
+          <span class="bilingual" data-lang-content="en">Refund & Cancellation</span>
+          <span class="bilingual" data-lang-content="hi" hidden>रिफंड और रद्दीकरण</span>
+        </a>
+        <a href="disclaimer.html">
+          <span class="bilingual" data-lang-content="en">Disclaimer</span>
+          <span class="bilingual" data-lang-content="hi" hidden>अस्वीकरण</span>
+        </a>
+        <a href="cookies.html">
+          <span class="bilingual" data-lang-content="en">Cookie Policy</span>
+          <span class="bilingual" data-lang-content="hi" hidden>कुकी नीति</span>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>
+        © <span id="year"></span> GVAS.
+        <span class="bilingual" data-lang-content="en">All rights reserved.</span>
+        <span class="bilingual" data-lang-content="hi" hidden>सर्वाधिकार सुरक्षित।</span>
+      </span>
+
+      <span>
+        <span class="bilingual" data-lang-content="en">
+          Visa guidance and application support. Visa decisions are made by the relevant authorities.
+        </span>
+        <span class="bilingual" data-lang-content="hi" hidden>
+          वीज़ा मार्गदर्शन और आवेदन संबंधी सहायता। वीज़ा का निर्णय संबंधित सरकारी प्राधिकरणों द्वारा लिया जाता है।
+        </span>
+      </span>
+    </div>
+
+  </div>
 </footer>
+
+<script>
+function setLanguage(language) {
+  document.querySelectorAll('[data-lang-content]').forEach(function(item) {
+    item.hidden = item.dataset.langContent !== language;
+  });
+
+  document.documentElement.lang = language;
+
+  document.getElementById('enBtn').classList.toggle('active', language === 'en');
+  document.getElementById('hiBtn').classList.toggle('active', language === 'hi');
+}
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 
 </body>
 </html>
