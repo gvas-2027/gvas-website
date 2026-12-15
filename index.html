@@ -25,9 +25,34 @@
     header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(230,237,244,.85)}
     .nav{height:96px;display:flex;align-items:center;justify-content:space-between;gap:24px}
     .brand{display:flex;align-items:center;min-width:175px}
-    .brand img{display:block;width:250px;height:auto;max-height:76px;object-fit:contain}
-    .navlinks{display:flex;align-items:center;gap:29px;font-size:14px;font-weight:650;color:#33445a}
-    .navlinks a:hover{color:var(--blue)}
+
+.brand img{
+  display:block;
+  width:250px;
+  height:auto;
+  max-height:76px;
+  object-fit:contain;
+}
+
+.navlinks{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  font-size:13px;
+  font-weight:650;
+  color:#33445a;
+  white-space:nowrap;
+}
+
+.navlinks a{
+  white-space:nowrap;
+  flex-shrink:0;
+}
+
+.navlinks a:hover{
+  color:var(--blue);
+}
+
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:13px 21px;font-weight:750;font-size:14px;cursor:pointer;transition:.2s ease}
     .btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
     .btn-primary{background:var(--red);color:white;box-shadow:0 8px 20px rgba(217,39,54,.18)}
